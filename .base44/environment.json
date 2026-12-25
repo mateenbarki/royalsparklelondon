@@ -1,0 +1,18 @@
+{
+  "previewPort": 3000,
+  "healthPath": "/",
+  "startCommand": "docker compose -f docker-compose.base44.yml up -d",
+  "secrets": [
+    {
+      "name": "ADMIN_SESSION_SECRET",
+      "description": "Signs the private enquiries dashboard session cookie.",
+      "requiredAtBoot": true,
+      "generatedForDevelopment": true
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "description": "Password the business owner chooses to open /admin and read quote enquiries.",
+      "requiredAtBoot": false
+    }
+  ]
+}
