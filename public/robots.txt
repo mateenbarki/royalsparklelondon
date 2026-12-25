@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+# Add the following line once the live domain is configured:
+# Sitemap: https://your-domain.example/sitemap.xml
