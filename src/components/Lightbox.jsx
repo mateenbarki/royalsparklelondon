@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from './Icons'
 
 export default function Lightbox({ items, index, onClose, onNavigate }) {
@@ -33,7 +34,10 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
 
   if (!item) return null
 
-  return (
+  // Rendered in a portal so the overlay is positioned against the viewport: the
+  // fade-in wrappers around the gallery create a containing block for fixed
+  // elements, which pushed the lightbox far down the page.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -101,6 +105,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
           <ChevronRightIcon className="h-4 w-4" />
         </button>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
